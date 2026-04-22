@@ -1,0 +1,32 @@
+﻿@model IEnumerable<Spring2026_Project3_bkstallworth.Models.ActorMovie>
+@{
+    ViewData["Title"] = "Cast Relationships";
+}
+<div class="card">
+    <div class="card-header">
+        <h2>Cast Relationships</h2>
+        <a class="btn" asp-action="Create">+ Add Relationship</a>
+    </div>
+    <table id="castTable" class="data-table">
+        <thead>
+            <tr><th>Actor</th><th>Movie</th><th>Year</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var am in Model)
+            {
+                <tr>
+                    <td><a asp-controller="Actors" asp-action="Details" asp-route-id="@am.ActorId">@am.Actor.Name</a></td>
+                    <td><a asp-controller="Movies" asp-action="Details" asp-route-id="@am.MovieId">@am.Movie.Title</a></td>
+                    <td>@am.Movie.Year</td>
+                    <td class="actions">
+                        <a asp-action="Delete" asp-route-id="@am.Id" class="del">Remove</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>$(()=>{ $('#castTable').DataTable({pageLength:15}); });</script>
+}

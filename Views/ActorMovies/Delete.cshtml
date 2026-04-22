@@ -1,0 +1,15 @@
+﻿@model Spring2026_Project3_bkstallworth.Models.ActorMovie
+@{
+    ViewData["Title"] = "Remove Relationship";
+}
+<div class="card">
+    <h2>Remove Cast Relationship</h2>
+    <p class="err" style="margin-bottom:16px">Are you sure you want to remove this relationship?</p>
+    <p><span class="badge">Actor</span> @Model.Actor.Name</p>
+    <p><span class="badge">Movie</span> @Model.Movie.Title (@Model.Movie.Year)</p>
+    <form asp-action="Delete" style="margin-top:22px">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Yes, Remove</button>
+        <a asp-action="Index" class="btn">Cancel</a>
+    </form>
+</div>

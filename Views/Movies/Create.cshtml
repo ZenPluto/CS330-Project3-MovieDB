@@ -1,0 +1,43 @@
+﻿@model Spring2026_Project3_bkstallworth.Models.Movie
+@{
+    ViewData["Title"] = "Add Movie";
+}
+
+<div class="card">
+    <h2>Add Movie</h2>
+    <form asp-action="Create" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="err"></div>
+        <div class="form-group">
+            <label asp-for="Title"></label>
+            <input asp-for="Title" autocomplete="off" />
+            <span asp-validation-for="Title" class="err"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="ImdbUrl">IMDB URL</label>
+            <input asp-for="ImdbUrl" placeholder="https://www.imdb.com/title/tt0000000/" />
+            <span asp-validation-for="ImdbUrl" class="err"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Genre"></label>
+            <input asp-for="Genre" placeholder="Sci-Fi, Action, Drama..." />
+            <span asp-validation-for="Genre" class="err"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Year">Year of Release</label>
+            <input asp-for="Year" type="number" min="1888" max="2100" />
+            <span asp-validation-for="Year" class="err"></span>
+        </div>
+        <div class="form-group">
+            <label for="posterFile">Poster Image</label>
+            <input type="file" id="posterFile" name="posterFile" accept="image/*" />
+        </div>
+        <button type="submit" class="btn">Create Movie</button>
+        <a asp-action="Index" class="btn btn-danger">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

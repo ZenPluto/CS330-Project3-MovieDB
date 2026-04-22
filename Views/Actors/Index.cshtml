@@ -1,0 +1,54 @@
+﻿@model IEnumerable<Spring2026_Project3_bkstallworth.Models.Actor>
+@{
+    ViewData["Title"] = "Actors";
+}
+
+<div class="card">
+    <div class="card-header">
+        <h2>Actors</h2>
+        <a class="btn" asp-action="Create">+ Add Actor</a>
+    </div>
+    <table id="actorsTable" class="data-table">
+        <thead>
+            <tr>
+                <th>Photo</th>
+                <th>Name</th>
+                <th>Gender</th>
+                <th>Age</th>
+                <th>IMDB</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var a in Model)
+            {
+                <tr>
+                    <td>
+                        @if (a.Photo != null)
+                        {
+                            <img src="@Url.Action("Photo", "Actors", new { id = a.Id })" class="thumb" alt="photo" />
+                        }
+                        else
+                        {
+
+                            <span class="dim">—</span>
+                        }
+                    </td>
+                    <td>@a.Name</td>
+                    <td>@a.Gender</td>
+                    <td>@a.Age</td>
+                    <td><a class="imdb-link" href="@a.ImdbUrl" target="_blank" rel="noopener">IMDB ↗</a></td>
+                    <td class="actions">
+                        <a asp-action="Details" asp-route-id="@a.Id">Details</a>
+                        <a asp-action="Edit" asp-route-id="@a.Id">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@a.Id" class="del">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>$(()=>{ $('#actorsTable').DataTable({pageLength:10}); });</script>
+}

@@ -1,0 +1,78 @@
+﻿@model Spring2026_Project3_bkstallworth.ViewModels.ActorDetailsViewModel
+@{
+    ViewData["Title"] = Model.Actor.Name;
+}
+
+<div class="card">
+    <div class="card-header">
+        <h2>@Model.Actor.Name</h2>
+        <div>
+            <a class="btn" asp-action="Edit" asp-route-id="@Model.Actor.Id">Edit</a>
+            <a class="btn btn-danger" asp-action="Delete" asp-route-id="@Model.Actor.Id">Delete</a>
+        </div>
+    </div>
+
+    <div class="details-grid">
+        <div>
+            @if (Model.Actor.Photo != null)
+            {
+                <img src="@Url.Action("Photo", "Actors", new { id = Model.Actor.Id })" class="media-frame" alt="photo" />
+            }
+            else
+            {
+
+                <div class="no-img">No Photo</div>
+            }
+        </div>
+        <div class="details-info">
+            <p><span class="badge">Gender</span> @Model.Actor.Gender</p>
+            <p><span class="badge">Age</span>    @Model.Actor.Age</p>
+            <p style="margin-top:10px">
+                <a class="imdb-link" href="@Model.Actor.ImdbUrl" target="_blank" rel="noopener">View on IMDB ↗</a>
+            </p>
+            <p class="section-title">Filmography</p>
+            @if (Model.Movies.Any())
+            {
+                <ul class="cast-list">
+                    @foreach (var m in Model.Movies)
+                    {
+                        <li><a asp-controller="Movies" asp-action="Details" asp-route-id="@m.Id">@m.Title (@m.Year)</a></li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <p class="dim">No movies linked. <a asp-controller="ActorMovies" asp-action="Create">Add movie →</a></p>
+            }
+        </div>
+    </div>
+
+    <p class="section-title">AI Tweets</p>
+    <h3 class="sentiment-heading">
+        Overall Sentiment:
+        <span class="sentiment sentiment-@Model.AvgClass">
+            @Model.AvgLabel (@Model.AvgScore.ToString("F3"))
+        </span>
+    </h3>
+
+    <table id="tweetsTable" class="review-table">
+        <thead><tr><th>Tweet</th><th>Sentiment</th></tr></thead>
+        <tbody>
+            @foreach (var t in Model.Tweets)
+            {
+                <tr>
+                    <td>@t.Text</td>
+                    <td>
+                        <span class="sentiment sentiment-@t.Sentiment">
+                            @(char.ToUpper(t.Sentiment[0]) + t.Sentiment[1..]) (@t.Score.ToString("F3"))
+                        </span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>$(()=>{ $('#tweetsTable').DataTable({paging:false,searching:false,info:false}); });</script>
+}

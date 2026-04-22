@@ -1,0 +1,17 @@
+﻿@model Spring2026_Project3_bkstallworth.Models.Actor
+@{
+    ViewData["Title"] = "Delete Actor";
+}
+
+<div class="card">
+    <h2>Delete Actor</h2>
+    <p class="err" style="margin-bottom:16px">This will permanently delete the actor and all their cast relationships.</p>
+    <p><span class="badge">Name</span>   @Model.Name</p>
+    <p><span class="badge">Gender</span> @Model.Gender</p>
+    <p><span class="badge">Age</span>    @Model.Age</p>
+    <form asp-action="Delete" style="margin-top:22px">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a asp-action="Index" class="btn">Cancel</a>
+    </form>
+</div>

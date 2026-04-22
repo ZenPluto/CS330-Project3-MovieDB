@@ -1,0 +1,17 @@
+﻿@model Spring2026_Project3_bkstallworth.Models.Movie
+@{
+    ViewData["Title"] = "Delete Movie";
+}
+
+<div class="card">
+    <h2>Delete Movie</h2>
+    <p class="err" style="margin-bottom:16px">This will permanently delete the movie and all its cast relationships.</p>
+    <p><span class="badge">Title</span> @Model.Title</p>
+    <p><span class="badge">Genre</span> @Model.Genre</p>
+    <p><span class="badge">Year</span>  @Model.Year</p>
+    <form asp-action="Delete" style="margin-top:22px">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a asp-action="Index" class="btn">Cancel</a>
+    </form>
+</div>

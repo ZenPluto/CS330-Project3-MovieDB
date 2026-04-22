@@ -1,0 +1,37 @@
+﻿@model Spring2026_Project3_bkstallworth.ViewModels.ActorMovieCreateViewModel
+@{
+    ViewData["Title"] = "Add Cast Relationship";
+}
+<div class="card">
+    <h2>Add Cast Relationship</h2>
+
+    @if (Model.ErrorMessage != null)
+    {
+        <p class="err" style="margin-bottom:16px">⚠ @Model.ErrorMessage</p>
+    }
+
+    <form asp-action="Create">
+        <div class="form-group">
+            <label for="SelectedActorId">Actor</label>
+            <select id="SelectedActorId" name="SelectedActorId">
+                <option value="0">-- Select Actor --</option>
+                @foreach (var a in Model.Actors)
+                {
+                    <option value="@a.Id">@a.Name</option>
+                }
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="SelectedMovieId">Movie</label>
+            <select id="SelectedMovieId" name="SelectedMovieId">
+                <option value="0">-- Select Movie --</option>
+                @foreach (var m in Model.Movies)
+                {
+                    <option value="@m.Id">@m.Title (@m.Year)</option>
+                }
+            </select>
+        </div>
+        <button type="submit" class="btn">Add Relationship</button>
+        <a asp-action="Index" class="btn btn-danger">Cancel</a>
+    </form>
+</div>

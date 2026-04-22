@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="glow-text">WELCOME TO THE GRID</h1>
+        <p class="hero-sub">Manage movies and actors with AI-powered reviews and sentiment analysis.</p>
+        <div class="hero-actions">
+            <a class="btn" asp-controller="Movies" asp-action="Index">Browse Movies</a>
+            <a class="btn" asp-controller="Actors" asp-action="Index">Browse Actors</a>
+        </div>
+    </div>
+</section>
+
+<section class="home-cards">
+    <div class="card info-card">
+        <h2>Movies</h2>
+        <p>Browse, add, edit, and delete movies. Each detail page generates five AI reviews with VaderSharp2 sentiment analysis.</p>
+        <a class="btn" asp-controller="Movies" asp-action="Index">Go to Movies</a>
+    </div>
+    <div class="card info-card">
+        <h2>Actors</h2>
+        <p>Manage actor profiles with photo, age, and IMDB links. Each detail page generates ten AI tweets with sentiment scores.</p>
+        <a class="btn" asp-controller="Actors" asp-action="Index">Go to Actors</a>
+    </div>
+    <div class="card info-card">
+        <h2>Cast</h2>
+        <p>Link actors to movies. Duplicate relationships are automatically prevented and safe deletion is enforced.</p>
+        <a class="btn" asp-controller="ActorMovies" asp-action="Index">Manage Cast</a>
+    </div>
+</section>
